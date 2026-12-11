@@ -1,6 +1,6 @@
 {
   "name": "Tedy's Fast Food & Grill - Tirana",
-  "description": "Authentic grilled specialties, souvlakis, gyros, skepasti, freshly baked pizza, burgers, and crepes in Tirana. Quick delivery & dine-in via WhatsApp and call.",
+  "description": "Produkte të ndryshme fast foodi, pizza të ndryshme, krepa të ëmbla dhe të kripura, edhe produkte të ndryshme zgare të përgatitura me pasion dhe dashuri nga stafi Tedy's.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
