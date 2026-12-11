@@ -15,7 +15,7 @@ export const TRANSLATIONS = {
       ratingBadge: '4.0 ★ (76 Google Reviews)',
       priceBadge: 'ALL 1–500 per person',
       headline: 'Fast-Food, Grill, Pizzeria, Creperie',
-      subheadline: 'Crafted with passion in Tirana. Juicy rotisserie gyros, double-stuffed skepasti, grilled chicken, fresh pizzas, and decadent sweet crepes.',
+      subheadline: 'Various fast food items, assorted pizzas, sweet and savory crepes, and diverse grill specialties prepared with passion and love by the Tedy\'s staff.',
       orderNow: 'Order on WhatsApp',
       callOrder: 'Call to Order',
       reserveTable: 'Reserve a Table',
@@ -29,7 +29,7 @@ export const TRANSLATIONS = {
     },
     menu: {
       title: 'Our Flame & Grill Menu',
-      subtitle: 'From signature Albanian-Greek souvlakis to freshly baked pizzas and loaded skepasti sandwiches. Every item prepared fresh to order.',
+      subtitle: 'Various fast food items, assorted pizzas, sweet and savory crepes, and diverse grill specialties prepared with passion and love by the Tedy\'s staff.',
       searchPlaceholder: 'Search dishes, ingredients (e.g. gyro, pizza, crepes)...',
       customize: 'Customize & Add',
       quickAdd: 'Add to Cart',
@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
       viewPost: 'View on Instagram'
     },
     footer: {
-      tagline: 'Tedy\'s Fast Food & Grill — Authentic Mediterranean fast food, grilled meats, fresh pizzas & sweet crepes in Tirana.',
+      tagline: 'Tedy\'s Fast Food & Grill — Various fast food items, assorted pizzas, sweet and savory crepes, and diverse grill specialties prepared with passion and love by the Tedy\'s staff.',
       rights: 'All rights reserved.',
       quickLinks: 'Quick Links',
       openingNotice: 'Always hot, always freshly grilled.',
@@ -149,7 +149,7 @@ export const TRANSLATIONS = {
       ratingBadge: '4.0 ★ (76 Vlerësime në Google)',
       priceBadge: '1–500 ALL për person',
       headline: 'Fast-Food, Zgarë, Pizzeri, Kreperi',
-      subheadline: 'Përgatitur me pasion në Tiranë. Mish i lëngshëm në hell, skepasti me dyfeqe djathi, pulë zgare, pica të freskëta dhe krepa të ëmbël me Nutella.',
+      subheadline: 'Produkte të ndryshme fast foodi, pizza të ndryshme, krepa të ëmbla dhe të kripura, edhe produkte të ndryshme zgare të përgatitura me pasion dhe dashuri nga stafi Tedy\'s.',
       orderNow: 'Porosit me WhatsApp',
       callOrder: 'Telefono për Porosi',
       reserveTable: 'Rezervo Tavolinë',
@@ -163,7 +163,7 @@ export const TRANSLATIONS = {
     },
     menu: {
       title: 'Menuja Jonë e Zgarës & Gatimit',
-      subtitle: 'Nga sufllaqet tradicionale te picat e freskëta dhe skepastitë e pasura. Çdo gatim përgatitet i freskët në çast.',
+      subtitle: 'Produkte të ndryshme fast foodi, pizza të ndryshme, krepa të ëmbla dhe të kripura, edhe produkte të ndryshme zgare të përgatitura me pasion dhe dashuri nga stafi Tedy\'s.',
       searchPlaceholder: 'Kërko ushqime, përbërës (p.sh. sufllaqe, pica, krepa)...',
       customize: 'Përshtat & Shto',
       quickAdd: 'Shto në Shportë',
@@ -260,7 +260,7 @@ export const TRANSLATIONS = {
       viewPost: 'Shiko në Instagram'
     },
     footer: {
-      tagline: 'Tedy\'s Fast Food & Grill — Fast food autentik mesdhetar, mishra në zgarë, pica të freskëta dhe krepa të ëmbël në Tiranë.',
+      tagline: 'Tedy\'s Fast Food & Grill — Produkte të ndryshme fast foodi, pizza të ndryshme, krepa të ëmbla dhe të kripura, edhe produkte të ndryshme zgare të përgatitura me pasion dhe dashuri nga stafi Tedy\'s.',
       rights: 'Të gjitha të drejtat të rezervuara.',
       quickLinks: 'Lidhje të Shpejta',
       openingNotice: 'Gjithmonë e ngrohtë, gjithmonë e sapopjekur.',
