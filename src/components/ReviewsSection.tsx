@@ -11,12 +11,17 @@ interface ReviewsSectionProps {
 export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang];
   const [selectedTag, setSelectedTag] = useState<string>('all');
-  const [visibleCount, setVisibleCount] = useState<number>(6);
+  const [visibleCount, setVisibleCount] = useState<number>(9);
 
   const filteredReviews = REVIEWS_DATA.filter(rev => {
     if (selectedTag === 'all') return true;
     return rev.foodType === selectedTag;
   });
+
+  const handleSelectTag = (tagId: string) => {
+    setSelectedTag(tagId);
+    setVisibleCount(9);
+  };
 
   return (
     <section id="reviews" className="py-6 sm:py-12 px-3 sm:px-6 md:px-8 max-w-7xl mx-auto">
@@ -75,7 +80,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
           <button
             key={tag.id}
             type="button"
-            onClick={() => setSelectedTag(tag.id)}
+            onClick={() => handleSelectTag(tag.id)}
             className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1 ${
               selectedTag === tag.id
                 ? 'bg-neutral-100 text-neutral-900 font-semibold'
@@ -90,79 +95,114 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
 
       {/* Reviews Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-        {filteredReviews.slice(0, visibleCount).map(review => (
-          <div
-            key={review.id}
-            className="p-4 sm:p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800/80 flex flex-col justify-between shadow-md"
-          >
-            <div>
-              {/* Reviewer Header */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
-                  <h4 className="font-bold text-white text-sm">
-                    {review.author}
-                  </h4>
-                  {review.role && (
-                    <div className="text-[11px] text-neutral-400">
-                      {review.role}
-                    </div>
-                  )}
-                </div>
+        {filteredReviews.slice(0, visibleCount).map(review => {
+          const reviewText = (lang === 'en' ? review.textEn : review.textSq).trim();
+          const hasText = reviewText.length > 0;
 
-                <div className="flex items-center gap-0.5 text-amber-400 shrink-0">
-                  {Array.from({ length: review.rating }).map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
-                  ))}
-                </div>
-              </div>
-
-              {/* Review Date */}
-              <div className="text-[11px] text-neutral-500 mb-3">
-                {lang === 'en' ? review.dateEn : review.dateSq}
-              </div>
-
-              {/* Review Text */}
-              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
-                "{lang === 'en' ? review.textEn : review.textSq}"
-              </p>
-            </div>
-
-            {/* Owner Response or Footer Likes */}
-            <div className="mt-4 pt-3 border-t border-neutral-800/60">
-              {review.ownerReply ? (
-                <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800/80 text-xs mt-1">
-                  <div className="font-semibold text-orange-400 text-[11px] flex items-center gap-1.5 mb-1">
-                    <MessageSquare className="w-3 h-3" />
-                    <span>{t.reviews.ownerResponse}</span>
-                    <span className="text-neutral-500 font-normal">· {lang === 'en' ? review.ownerReply.dateEn : review.ownerReply.dateSq}</span>
+          return (
+            <div
+              key={review.id}
+              className="p-4 sm:p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800/80 flex flex-col justify-between shadow-md"
+            >
+              <div>
+                {/* Reviewer Header */}
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-white text-sm truncate">
+                      {review.author}
+                    </h4>
+                    {review.role && (
+                      <div className="text-[11px] text-neutral-400 truncate">
+                        {review.role}
+                      </div>
+                    )}
                   </div>
-                  <p className="text-neutral-300 text-[11px] italic">
-                    "{lang === 'en' ? review.ownerReply.textEn : review.ownerReply.textSq}"
+
+                  <div className="flex items-center gap-0.5 text-amber-400 shrink-0">
+                    {[1, 2, 3, 4, 5].map(starIdx => (
+                      <Star
+                        key={starIdx}
+                        className={`w-3.5 h-3.5 ${
+                          starIdx <= review.rating ? 'fill-amber-400 text-amber-400' : 'text-amber-400/30'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Review Date */}
+                <div className={`text-[11px] text-neutral-500 ${hasText ? 'mb-3' : 'mb-2'}`}>
+                  {lang === 'en' ? review.dateEn : review.dateSq}
+                </div>
+
+                {/* Review Text OR Stars-Only Visual for Blank Reviews */}
+                {hasText ? (
+                  <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                    "{reviewText}"
                   </p>
-                </div>
-              ) : (
-                <div className="flex items-center justify-between text-[11px] text-neutral-500">
-                  <div className="flex items-center gap-1 text-neutral-400">
-                    <ThumbsUp className="w-3 h-3 text-orange-500/70" />
-                    <span>{review.likes || 1} {lang === 'en' ? 'people found helpful' : 'e vlerësuan'}</span>
+                ) : (
+                  <div className="py-3 flex items-center gap-1.5">
+                    {[1, 2, 3, 4, 5].map(starIdx => (
+                      <Star
+                        key={starIdx}
+                        className={`w-5 h-5 ${
+                          starIdx <= review.rating ? 'fill-amber-400 text-amber-400' : 'text-amber-400/30'
+                        }`}
+                      />
+                    ))}
                   </div>
-                  <span className="text-emerald-400 font-medium">{lang === 'en' ? 'Verified Dine-In' : 'Klient i Verifikuar'}</span>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
 
-          </div>
-        ))}
+              {/* Owner Response or Footer Likes */}
+              <div className="mt-4 pt-3 border-t border-neutral-800/60">
+                {review.ownerReply ? (
+                  <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800/80 text-xs mt-1">
+                    <div className="font-semibold text-orange-400 text-[11px] flex items-center gap-1.5 mb-1">
+                      <MessageSquare className="w-3 h-3" />
+                      <span>{t.reviews.ownerResponse}</span>
+                      <span className="text-neutral-500 font-normal">· {lang === 'en' ? review.ownerReply.dateEn : review.ownerReply.dateSq}</span>
+                    </div>
+                    <p className="text-neutral-300 text-[11px] italic">
+                      "{lang === 'en' ? review.ownerReply.textEn : review.ownerReply.textSq}"
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between text-[11px] text-neutral-500">
+                    {review.likes ? (
+                      <div className="flex items-center gap-1 text-neutral-400">
+                        <ThumbsUp className="w-3 h-3 text-orange-500/70" />
+                        <span>{review.likes} {lang === 'en' ? 'people found helpful' : 'e vlerësuan'}</span>
+                      </div>
+                    ) : (
+                      <span className="text-neutral-400 font-mono">{review.rating}.0 ★ Google</span>
+                    )}
+                    <span className="text-emerald-400 font-medium">{lang === 'en' ? 'Verified Google Review' : 'Vlerësim në Google'}</span>
+                  </div>
+                )}
+              </div>
+
+            </div>
+          );
+        })}
       </div>
 
-      {/* Load More Button */}
+      {/* Load More / Show All Buttons */}
       {visibleCount < filteredReviews.length && (
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex items-center justify-center gap-3">
           <button
-            onClick={() => setVisibleCount(prev => prev + 6)}
-            className="px-6 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-200 text-xs font-semibold transition-all cursor-pointer hover:bg-neutral-850"
+            type="button"
+            onClick={() => setVisibleCount(prev => prev + 9)}
+            className="px-5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-200 text-xs font-semibold transition-all cursor-pointer hover:bg-neutral-850"
           >
             {lang === 'en' ? 'Load More Reviews' : 'Shfaq Më Shumë Vlerësime'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisibleCount(filteredReviews.length)}
+            className="px-5 py-2.5 rounded-xl bg-neutral-900/60 border border-neutral-800 hover:border-orange-500/40 text-orange-400 text-xs font-semibold transition-all cursor-pointer hover:bg-neutral-850"
+          >
+            {lang === 'en' ? `Show All (${filteredReviews.length})` : `Shfaq Të Gjitha (${filteredReviews.length})`}
           </button>
         </div>
       )}
